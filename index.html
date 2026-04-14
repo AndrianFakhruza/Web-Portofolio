@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Andrian Fakhruza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .filter-btn.active {
+            @apply bg-blue-600 text-white shadow-md;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <span class="text-xl font-bold tracking-tighter text-blue-600">AF.</span>
+            <div class="flex gap-8 text-sm font-medium">
+                <a href="#home" class="hover:text-blue-600 transition">Home</a>
+                <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
+                <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+            <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mb-6 text-blue-600">
+                <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-4">Andrian Fakhruza</h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl">
+                Fresh Graduate Informatika Engineering yang berfokus pada pengembangan sistem cerdas dan desain antarmuka pengguna yang modern.
+            </p>
+            
+            <div class="flex gap-4">
+                <a href="https://linkedin.com/in/username" target="_blank" class="p-3 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-400 transition-all text-blue-600">
+                    <i data-lucide="linkedin"></i>
+                </a>
+                <a href="https://instagram.com/username" target="_blank" class="p-3 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-pink-400 transition-all text-pink-600">
+                    <i data-lucide="instagram"></i>
+                </a>
+                <a href="https://github.com/username" target="_blank" class="p-3 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-900 transition-all text-slate-900">
+                    <i data-lucide="github"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">Project Terpilih</h2>
+                    <p class="text-slate-500 mt-2">Kumpulan karya dalam pengembangan sistem dan desain kreatif.</p>
+                </div>
+                
+                <div class="flex p-1 bg-slate-100 rounded-lg w-fit">
+                    <button onclick="filterProjects('all')" class="filter-btn active px-4 py-2 rounded-md text-sm font-medium transition" data-filter="all">Semua</button>
+                    <button onclick="filterProjects('pemrograman')" class="filter-btn px-4 py-2 rounded-md text-sm font-medium transition" data-filter="pemrograman">Pemrograman</button>
+                    <button onclick="filterProjects('desain')" class="filter-btn px-4 py-2 rounded-md text-sm font-medium transition" data-filter="desain">Desain</button>
+                </div>
+            </div>
+
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-item group" data-category="pemrograman">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:border-blue-500 transition-all shadow-sm">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-4 text-blue-600">
+                                <i data-lucide="code-2" class="w-4 h-4"></i>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Pemrograman</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">Smart Gate System</h3>
+                            <p class="text-slate-600 text-sm mb-4 leading-relaxed">Implementasi Deep Learning menggunakan YOLO untuk deteksi plat nomor otomatis pada gerbang pintar.</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-blue-50 text-blue-700 text-[10px] px-2 py-1 rounded font-semibold">Python</span>
+                                <span class="bg-blue-50 text-blue-700 text-[10px] px-2 py-1 rounded font-semibold">Raspberry Pi</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-sm font-bold text-slate-900 hover:gap-2 transition-all">
+                                Lihat Detail <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item group" data-category="desain">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:border-blue-500 transition-all shadow-sm">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-4 text-purple-600">
+                                <i data-lucide="palette" class="w-4 h-4"></i>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Desain</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">UI/UX Aplikasi ASPIRA</h3>
+                            <p class="text-slate-600 text-sm mb-4 leading-relaxed">Perancangan antarmuka sistem feedback masyarakat dengan konsep minimalist luxury dan user-centric.</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-purple-50 text-purple-700 text-[10px] px-2 py-1 rounded font-semibold">Figma</span>
+                                <span class="bg-purple-50 text-purple-700 text-[10px] px-2 py-1 rounded font-semibold">Prototyping</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-sm font-bold text-slate-900 hover:gap-2 transition-all">
+                                Lihat Detail <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item group" data-category="pemrograman">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:border-blue-500 transition-all shadow-sm">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-4 text-blue-600">
+                                <i data-lucide="database" class="w-4 h-4"></i>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Pemrograman</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">Analisis K-Means PLN</h3>
+                            <p class="text-slate-600 text-sm mb-4 leading-relaxed">Sistem evaluasi kinerja penanganan gangguan listrik menggunakan algoritma clustering K-Means.</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-blue-50 text-blue-700 text-[10px] px-2 py-1 rounded font-semibold">PHP</span>
+                                <span class="bg-blue-50 text-blue-700 text-[10px] px-2 py-1 rounded font-semibold">MySQL</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-sm font-bold text-slate-900 hover:gap-2 transition-all">
+                                Lihat Detail <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-slate-900 text-white py-16 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col items-center">
+            <h2 class="text-2xl font-bold mb-4 text-center">Mari Terhubung dan Berkolaborasi</h2>
+            <p class="text-slate-400 mb-8 text-center">Tersedia untuk proyek freelance atau peluang karir penuh waktu.</p>
+            <a href="mailto:andrian@example.com" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/20">
+                Hubungi Saya
+            </a>
+            <div class="mt-12 pt-8 border-t border-slate-800 w-full text-center text-slate-500 text-sm">
+                <p>&copy; 2026 Andrian Fakhruza. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Project Filter Logic
+        function filterProjects(category) {
+            const items = document.querySelectorAll('.project-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Update button active state
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => item.style.opacity = '1', 10);
+                } else {
+                    item.style.opacity = '0';
+                    setTimeout(() => item.style.display = 'none', 300);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
