@@ -1,295 +1,307 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Andrian Fakhruza</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Satoshi:wght@400;500;700;900&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f5f4f0;--card:#fff;--ink:#111;--sub:#666;--border:#e0dfd9;
-  --accent:#ff4d00;--accent2:#0047ff;--tag:#eceae4;--tag-c:#444;
-  --r:12px;--font:'Plus Jakarta Sans',sans-serif;
+  --bg:#0d0d0d;--s1:#141414;--s2:#1a1a1a;--border:#2a2a2a;
+  --text:#f0ede8;--sub:#888;--dim:#444;
+  --a:#e8ff6b;--a2:#6bffc8;
+  --ff:'Satoshi',sans-serif;--fs:'Instrument Serif',serif;
 }
-html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+html{scroll-behavior:smooth;cursor:none}
+body{font-family:var(--ff);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img{display:block}
+
+/* CURSOR */
+#c1,#c2{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#c1{width:8px;height:8px;background:var(--a);transition:transform .1s}
+#c2{width:32px;height:32px;border:1px solid rgba(232,255,107,.3);transition:left .12s,top .12s,width .25s,height .25s,opacity .25s}
+body:has(a:hover) #c2,body:has(button:hover) #c2{width:52px;height:52px;opacity:.6}
 
 /* NAV */
-nav{position:sticky;top:0;z-index:99;background:rgba(245,244,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 0}
-.nav-inner{max-width:1000px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:800;font-size:17px;letter-spacing:-.5px}
-.logo span{color:var(--accent)}
-nav ul{list-style:none;display:flex;gap:28px}
-nav a{font-size:13px;font-weight:600;color:var(--sub);transition:color .15s}
-nav a:hover{color:var(--ink)}
-.nav-cta{background:var(--ink);color:#fff!important;padding:7px 16px;border-radius:100px;font-size:13px;font-weight:600;transition:background .15s}
-.nav-cta:hover{background:#333}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;mix-blend-mode:difference}
+.nw{max-width:1100px;margin:auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--fs);font-style:italic;font-size:20px;letter-spacing:-.3px}
+.logo b{font-style:normal;font-family:var(--ff);font-weight:900;font-size:11px;vertical-align:super;margin-left:4px;color:var(--a);letter-spacing:1px}
+nav ul{list-style:none;display:flex;gap:36px}
+nav a{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.6;transition:opacity .2s}
+nav a:hover{opacity:1}
 
 /* WRAPPER */
-.w{max-width:1000px;margin:auto;padding:0 24px}
+.w{max-width:1100px;margin:auto;padding:0 40px}
 
-/* HERO */
-#hero{padding:60px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
-.hero-left .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-.hero-left h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:16px}
-.hero-left p{color:var(--sub);font-size:15px;max-width:400px;margin-bottom:28px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 22px;border-radius:100px;font-weight:700;font-size:13.5px;cursor:pointer;transition:all .15s;border:none;font-family:var(--font)}
-.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#333;transform:translateY(-1px)}
-.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border)}.btn-ghost:hover{border-color:var(--ink)}
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px}
-.stat-n{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1}
-.stat-l{font-size:12px;color:var(--sub);margin-top:4px}
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:80px;padding-top:120px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg span{position:absolute;border-radius:50%;filter:blur(120px);opacity:.12}
+.hero-bg span:nth-child(1){width:600px;height:600px;background:var(--a);top:-200px;right:-100px}
+.hero-bg span:nth-child(2){width:400px;height:400px;background:var(--a2);bottom:0;left:-100px}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--a);display:flex;align-items:center;gap:10px;margin-bottom:28px;opacity:0;animation:fadeUp .6s .2s forwards}
+.hero-tag::before{content:'';display:block;width:32px;height:1px;background:var(--a)}
+h1.big{font-family:var(--fs);font-style:italic;font-size:clamp(64px,9vw,130px);line-height:.95;letter-spacing:-3px;margin-bottom:8px;overflow:hidden}
+h1.big span{display:block;opacity:0;transform:translateY(100%);animation:slideUp .7s forwards}
+h1.big span:nth-child(2){animation-delay:.1s}
+h1.big em{font-style:normal;font-family:var(--ff);font-weight:900;font-size:.42em;letter-spacing:-1px;vertical-align:middle}
+.hero-sub{font-size:16px;color:var(--sub);max-width:480px;margin-bottom:48px;opacity:0;animation:fadeUp .6s .6s forwards}
+.hero-foot{display:flex;align-items:center;gap:32px;opacity:0;animation:fadeUp .6s .8s forwards}
+.btn-main{display:inline-flex;align-items:center;gap:10px;background:var(--a);color:#0d0d0d;font-weight:900;font-size:13px;letter-spacing:.5px;padding:14px 28px;border-radius:100px;transition:transform .2s,box-shadow .2s}
+.btn-main:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 40px rgba(232,255,107,.25)}
+.btn-main .arr{display:inline-block;transition:transform .2s}
+.btn-main:hover .arr{transform:translate(3px,-3px)}
+.scroll-hint{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+.scroll-line{width:40px;height:1px;background:var(--dim);position:relative;overflow:hidden}
+.scroll-line::after{content:'';position:absolute;inset:0;background:var(--a);animation:scan 2s infinite}
+@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.hero-stats{position:absolute;right:40px;bottom:80px;display:flex;flex-direction:column;gap:20px}
+.hs{text-align:right}
+.hs-n{font-family:var(--fs);font-style:italic;font-size:48px;line-height:1;color:var(--a)}
+.hs-l{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--sub)}
 
-/* CARD kanan */
-.hero-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden}
-.hero-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;margin-bottom:16px}
-.hc-name{font-weight:800;font-size:18px;letter-spacing:-.4px}
-.hc-role{font-size:13px;color:var(--sub);margin-bottom:20px}
-.info-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.info-item{display:flex;align-items:center;gap:10px;font-size:13px}
-.info-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
-.info-item span{color:var(--sub);font-size:12px;min-width:56px}
-.socials{display:flex;flex-direction:column;gap:8px}
-.social-link{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-radius:9px;font-size:13px;font-weight:600;transition:all .15s;border:1px solid transparent}
-.social-link:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.social-link .arrow{font-size:16px;transition:transform .15s}
-.social-link:hover .arrow{transform:translate(2px,-2px)}
+/* ── ABOUT ── */
+#about{padding:100px 0;border-top:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--a);margin-bottom:20px}
+.about-text{font-family:var(--fs);font-style:italic;font-size:clamp(22px,2.5vw,32px);line-height:1.35;letter-spacing:-.5px;color:var(--text)}
+.about-right .sec-label{margin-bottom:16px}
+.about-desc{font-size:15px;color:var(--sub);line-height:1.8;margin-bottom:32px}
+.contact-list{display:flex;flex-direction:column;gap:10px}
+.cl{display:flex;align-items:center;gap:14px;font-size:13px}
+.cl-dot{width:6px;height:6px;border-radius:50%;background:var(--a2);flex-shrink:0}
+.cl span{color:var(--sub);font-size:11px;text-transform:uppercase;letter-spacing:.8px;min-width:60px}
 
-/* SKILLS */
-#skills{padding:40px 0}
-.section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
-.section-head h2{font-size:22px;font-weight:800;letter-spacing:-.6px}
-.section-head .count{font-size:13px;color:var(--sub);font-weight:600}
-.skills-wrap{display:flex;flex-wrap:wrap;gap:8px}
-.skill{padding:8px 16px;border-radius:100px;background:var(--card);border:1px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;user-select:none}
-.skill:hover,.skill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* ── SKILLS ── */
+#skills{padding:80px 0;border-top:1px solid var(--border)}
+.skills-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sk{padding:10px 22px;border-radius:100px;border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--sub);transition:all .25s;cursor:default;position:relative;overflow:hidden}
+.sk::before{content:'';position:absolute;inset:0;background:var(--a);transform:translateY(100%);transition:transform .25s;border-radius:100px}
+.sk span{position:relative;z-index:1;transition:color .25s}
+.sk:hover{border-color:var(--a)}
+.sk:hover::before{transform:translateY(0)}
+.sk:hover span{color:#0d0d0d}
 
-/* PROJECTS */
-#projects{padding:40px 0 60px}
-.filter-row{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
-.filt{padding:7px 18px;border-radius:100px;border:1.5px solid var(--border);background:transparent;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;color:var(--sub)}
-.filt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:all .2s;cursor:pointer;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.08);border-color:var(--ink)}
-.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.cat-badge{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:100px}
-.cat-badge.programming{background:#fff0eb;color:var(--accent)}
-.cat-badge.design{background:#ebf0ff;color:var(--accent2)}
-.card-year{font-size:12px;color:var(--sub);font-weight:600}
-.card h3{font-size:16px;font-weight:800;letter-spacing:-.3px;margin-bottom:7px}
-.card p{font-size:13px;color:var(--sub);line-height:1.55;margin-bottom:16px}
-.card-foot{display:flex;align-items:center;justify-content:space-between}
-.techs{display:flex;flex-wrap:wrap;gap:5px}
-.tech{font-size:11px;padding:3px 9px;border-radius:6px;background:var(--tag);color:var(--tag-c);font-weight:600}
-.card-link{font-size:12px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:3px;transition:color .15s;white-space:nowrap}
-.card:hover .card-link{color:var(--accent)}
+/* ── PROJECTS ── */
+#projects{padding:80px 0 60px;border-top:1px solid var(--border)}
+.proj-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px}
+.proj-header h2{font-family:var(--fs);font-style:italic;font-size:clamp(36px,4vw,52px);letter-spacing:-1px;line-height:1}
+.filter-btns{display:flex;gap:8px}
+.fb{padding:8px 20px;border-radius:100px;border:1px solid var(--border);background:none;font-family:var(--ff);font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--sub);cursor:none;transition:all .2s}
+.fb.on{background:var(--a);color:#0d0d0d;border-color:var(--a)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.pc{background:var(--bg);padding:28px 24px;transition:background .25s;position:relative;overflow:hidden}
+.pc::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--a),var(--a2));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.pc:hover{background:var(--s2)}
+.pc:hover::after{transform:scaleX(1)}
+.pc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pc-badge{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.pc-badge.programming{background:rgba(232,255,107,.12);color:var(--a)}
+.pc-badge.design{background:rgba(107,255,200,.12);color:var(--a2)}
+.pc-year{font-size:11px;color:var(--dim)}
+.pc h3{font-size:17px;font-weight:900;letter-spacing:-.3px;margin-bottom:8px}
+.pc p{font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:20px}
+.pc-foot{display:flex;align-items:center;justify-content:space-between}
+.tlist{display:flex;flex-wrap:wrap;gap:5px}
+.tt{font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--dim);text-transform:uppercase;background:var(--s2);padding:3px 8px;border-radius:4px}
+.pc-link{font-size:12px;font-weight:900;letter-spacing:.5px;color:var(--dim);transition:color .2s;display:flex;align-items:center;gap:4px}
+.pc:hover .pc-link{color:var(--a)}
 
-/* FOOTER */
-footer{background:var(--ink);color:#fff;padding:40px 0 32px}
-.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:32px}
-.footer-brand .logo{font-size:20px;margin-bottom:8px}
-.footer-brand .logo span{color:var(--accent)}
-.footer-brand p{font-size:13px;color:#888;max-width:260px}
-.footer-links h4{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#666;margin-bottom:14px}
-.footer-links a{display:block;font-size:13px;color:#aaa;margin-bottom:8px;transition:color .15s}
-.footer-links a:hover{color:#fff}
-.footer-bottom{border-top:1px solid #222;padding-top:20px;display:flex;align-items:center;justify-content:space-between}
-.footer-bottom p{font-size:12px;color:#555}
-.made-with{font-size:12px;color:#555}
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);margin-top:1px}
+.ft-top{padding:60px 0 48px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px}
+.ft-name{font-family:var(--fs);font-style:italic;font-size:40px;letter-spacing:-1px;margin-bottom:10px}
+.ft-name b{font-style:normal;font-family:var(--ff);font-weight:900;font-size:11px;display:block;letter-spacing:2px;text-transform:uppercase;color:var(--a);margin-top:4px}
+.ft-about{font-size:13px;color:var(--sub);line-height:1.7;max-width:280px}
+.ft-col h4{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+.ft-col a{display:block;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:12px;transition:color .15s;position:relative}
+.ft-col a::after{content:'↗';position:absolute;right:0;opacity:0;transform:translate(-4px,4px);transition:all .2s;font-size:12px;color:var(--a)}
+.ft-col a:hover{color:var(--text);padding-right:22px}
+.ft-col a:hover::after{opacity:1;transform:translate(0,0)}
+.ft-bot{border-top:1px solid var(--border);padding:24px 0;display:flex;align-items:center;justify-content:space-between}
+.ft-bot p{font-size:12px;color:var(--dim)}
+.ft-dot{width:6px;height:6px;border-radius:50%;background:var(--a);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,255,107,.4)}50%{box-shadow:0 0 0 6px rgba(232,255,107,0)}}
 
-/* CURSOR dot */
-.cursor{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+.reveal:nth-child(2){transition-delay:.1s}
+.reveal:nth-child(3){transition-delay:.2s}
 
-/* SCROLL REVEAL */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
-.reveal.show{opacity:1;transform:none}
-
-/* MOBILE */
-@media(max-width:700px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-card{display:none}
-  .grid{grid-template-columns:1fr 1fr}
+/* RESPONSIVE */
+@media(max-width:768px){
+  h1.big{font-size:clamp(48px,12vw,80px)}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .ft-top{grid-template-columns:1fr;gap:36px}
+  .hero-stats{display:none}
+  nav ul{gap:20px}
+  .proj-header{flex-direction:column;align-items:flex-start;gap:16px}
 }
-@media(max-width:460px){.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.proj-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cur"></div>
+<div id="c1"></div><div id="c2"></div>
 
 <nav>
-  <div class="nav-inner">
+  <div class="nw">
     <div class="logo" id="nl"></div>
     <ul>
+      <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a id="nav-mail" class="nav-cta" href="#">Hubungi</a></li>
     </ul>
   </div>
 </nav>
 
-<main>
-<section id="hero"><div class="w">
-  <div class="hero-grid">
-    <div class="hero-left">
-      <div class="eyebrow" id="h-role"></div>
-      <h1 id="h-name"></h1>
-      <p id="h-tag"></p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-dark">Lihat Proyek →</a>
-        <a class="btn btn-ghost" id="h-mail">Kontak Saya</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><div class="stat-n" id="st1">0</div><div class="stat-l">Proyek Selesai</div></div>
-        <div class="stat"><div class="stat-n" id="st2">0</div><div class="stat-l">Tech Dikuasai</div></div>
-      </div>
+<section id="hero"><div class="w" style="position:relative">
+  <div class="hero-bg"><span></span><span></span></div>
+  <div class="hero-tag">Available for opportunities</div>
+  <h1 class="big">
+    <span id="hn1"></span>
+    <span id="hn2"></span>
+  </h1>
+  <p class="hero-sub" id="h-role"></p>
+  <div class="hero-foot">
+    <a href="#projects" class="btn-main">Lihat Proyek <span class="arr">↗</span></a>
+    <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+  </div>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-n" id="st1">0</div><div class="hs-l">Proyek</div></div>
+    <div class="hs"><div class="hs-n" id="st2">0</div><div class="hs-l">Tech Stack</div></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="w">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="sec-label">Tentang Saya</div>
+      <div class="about-text" id="a-quote"></div>
     </div>
-    <div class="hero-card reveal">
-      <div class="avatar" id="hc-av"></div>
-      <div class="hc-name" id="hc-name"></div>
-      <div class="hc-role" id="hc-role"></div>
-      <div class="info-list" id="hc-info"></div>
-      <div class="socials" id="hc-soc"></div>
+    <div class="reveal">
+      <div class="sec-label">Detail</div>
+      <div class="about-desc" id="a-desc"></div>
+      <div class="contact-list" id="a-contact"></div>
     </div>
   </div>
 </div></section>
 
 <section id="skills"><div class="w reveal">
-  <div class="section-head">
-    <h2>Tech Stack</h2>
-    <span class="count" id="sk-count"></span>
+  <div class="sec-label">Tech Stack</div>
+  <div class="skills-row" id="sk-row"></div>
+</div></section>
+
+<section id="projects"><div class="w">
+  <div class="proj-header reveal">
+    <h2>Proyek Saya</h2>
+    <div class="filter-btns" id="fil"></div>
   </div>
-  <div class="skills-wrap" id="sk-wrap"></div>
+  <div class="proj-grid" id="pg"></div>
 </div></section>
 
-<section id="projects"><div class="w reveal">
-  <div class="section-head"><h2>Proyek</h2></div>
-  <div class="filter-row" id="fil"></div>
-  <div class="grid" id="pg"></div>
-</div></section>
-</main>
-
-<footer>
-<div class="w">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="logo" id="ft-logo"></div>
-      <p id="ft-tag"></p>
+<footer><div class="w">
+  <div class="ft-top">
+    <div class="reveal">
+      <div class="ft-name" id="ft-nm"></div>
+      <p class="ft-about" id="ft-ab"></p>
     </div>
-    <div class="footer-links">
+    <div class="ft-col reveal">
+      <h4>Navigasi</h4>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+    </div>
+    <div class="ft-col reveal">
       <h4>Terhubung</h4>
       <div id="ft-links"></div>
     </div>
   </div>
-  <div class="footer-bottom">
+  <div class="ft-bot">
     <p id="ft-copy"></p>
-    <span class="made-with">Teknik Informatika ✦</span>
+    <p><span class="ft-dot"></span> Open to Work</p>
   </div>
-</div>
-</footer>
+</div></footer>
 
 <script src="data.js"></script>
 <script>
-// ── CURSOR ──────────────────────────────────────────
-const cur = document.getElementById('cur');
-document.addEventListener('mousemove', e => {
-  cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
-});
+// CURSOR
+const c1=document.getElementById('c1'),c2=document.getElementById('c2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.cssText=`left:${mx}px;top:${my}px`});
+(function loop(){cx+=(mx-cx)*.14;cy+=(my-cy)*.14;c2.style.cssText=`left:${cx}px;top:${cy}px`;requestAnimationFrame(loop)})();
 
-// ── COUNTER ANIMATION ────────────────────────────────
-function countUp(el, target, dur=900) {
-  let start=0, step=dur/target;
-  let t = setInterval(()=>{
-    start++; el.textContent=start;
-    if(start>=target) clearInterval(t);
-  }, step);
+// COUNTER
+function countUp(el,n,d=1000){
+  const step=d/n;let i=0;
+  const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},step);
 }
 
-// ── SCROLL REVEAL ────────────────────────────────────
-const ro = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
-}, {threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+// REVEAL
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-// ── RENDER ────────────────────────────────────────────
-function init() {
-  const n = PROFILE.name, initials = n.split(' ').map(w=>w[0]).join('').slice(0,2);
-
-  // Nav
-  document.getElementById('nl').innerHTML = `<span>${n.split(' ')[0]}</span>.dev`;
-  document.getElementById('nav-mail').href = `mailto:${PROFILE.email}`;
+// RENDER
+function init(){
+  const nm=PROFILE.name, parts=nm.split(' ');
+  // Nav logo
+  document.getElementById('nl').innerHTML=`<i>${parts[0]}</i> <b>${parts.slice(1).join(' ')}<b style="font-style:normal;font-family:var(--ff);font-weight:900;font-size:11px;vertical-align:super;margin-left:4px;color:var(--a);letter-spacing:1px">DEV</b></b>`;
 
   // Hero
-  document.getElementById('h-role').textContent = PROFILE.role;
-  document.getElementById('h-name').textContent = n;
-  document.getElementById('h-tag').textContent = PROFILE.tagline;
-  document.getElementById('h-mail').href = `mailto:${PROFILE.email}`;
-
-  // Stats counter
+  document.getElementById('hn1').textContent=parts[0];
+  document.getElementById('hn2').innerHTML=`${parts.slice(1).join(' ')} <em>.</em>`;
+  document.getElementById('h-role').textContent=PROFILE.role+' — '+PROFILE.location;
   setTimeout(()=>{
-    countUp(document.getElementById('st1'), PROJECTS.length);
-    countUp(document.getElementById('st2'), SKILLS.length);
-  }, 400);
+    countUp(document.getElementById('st1'),PROJECTS.length);
+    countUp(document.getElementById('st2'),SKILLS.length);
+  },800);
 
-  // Hero card
-  document.getElementById('hc-av').textContent = initials;
-  document.getElementById('hc-name').textContent = n;
-  document.getElementById('hc-role').textContent = PROFILE.role;
-  document.getElementById('hc-info').innerHTML = `
-    <div class="info-item"><div class="info-dot"></div><span>Email</span>${PROFILE.email}</div>
-    <div class="info-item"><div class="info-dot"></div><span>Lokasi</span>${PROFILE.location}</div>
-    <div class="info-item"><div class="info-dot"></div><span>Status</span>Open to Work</div>`;
-  document.getElementById('hc-soc').innerHTML = Object.entries(PROFILE.social)
-    .map(([,v])=>`<a href="${v.url}" target="_blank" class="social-link">${v.label}<span class="arrow">↗</span></a>`).join('');
+  // About
+  document.getElementById('a-quote').innerHTML=`"${PROFILE.about}"`;
+  document.getElementById('a-desc').textContent=PROFILE.about;
+  document.getElementById('a-contact').innerHTML=`
+    <div class="cl"><div class="cl-dot"></div><span>Email</span><a href="mailto:${PROFILE.email}" style="color:var(--a2)">${PROFILE.email}</a></div>
+    <div class="cl"><div class="cl-dot"></div><span>Lokasi</span>${PROFILE.location}</div>
+    <div class="cl"><div class="cl-dot"></div><span>Status</span><span style="color:var(--a)">● Open to Work</span></div>`;
 
   // Skills
-  document.getElementById('sk-count').textContent = SKILLS.length + ' keahlian';
-  document.getElementById('sk-wrap').innerHTML = SKILLS
-    .map(s=>`<span class="skill" onclick="this.classList.toggle('active')">${s}</span>`).join('');
+  document.getElementById('sk-row').innerHTML=SKILLS.map(s=>`<div class="sk"><span>${s}</span></div>`).join('');
 
   // Filter
-  const filters = ['all','programming','design'];
-  const labels = {all:'Semua', programming:'Pemrograman', design:'Desain'};
-  document.getElementById('fil').innerHTML = filters
-    .map(f=>`<button class="filt${f==='all'?' on':''}" data-f="${f}">${labels[f]}</button>`).join('');
-  document.getElementById('fil').addEventListener('click', e => {
-    if(!e.target.classList.contains('filt')) return;
-    document.querySelectorAll('.filt').forEach(b=>b.classList.remove('on'));
+  const filters=['all','programming','design'],labels={all:'Semua',programming:'Dev',design:'Design'};
+  document.getElementById('fil').innerHTML=filters.map(f=>`<button class="fb${f==='all'?' on':''}" data-f="${f}">${labels[f]}</button>`).join('');
+  document.getElementById('fil').addEventListener('click',e=>{
+    if(!e.target.classList.contains('fb'))return;
+    document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
     e.target.classList.add('on');
-    renderProjects(e.target.dataset.f);
+    renderProj(e.target.dataset.f);
   });
-
-  renderProjects('all');
+  renderProj('all');
 
   // Footer
-  document.getElementById('ft-logo').innerHTML = `<span>${n.split(' ')[0]}</span>.dev`;
-  document.getElementById('ft-tag').textContent = PROFILE.tagline;
-  document.getElementById('ft-links').innerHTML = Object.entries(PROFILE.social)
-    .map(([,v])=>`<a href="${v.url}" target="_blank">${v.label} ↗</a>`).join('');
-  document.getElementById('ft-copy').textContent = `© ${new Date().getFullYear()} ${n}. All rights reserved.`;
+  document.getElementById('ft-nm').innerHTML=`${nm}<b>Junior Web Developer</b>`;
+  document.getElementById('ft-ab').textContent=PROFILE.about;
+  document.getElementById('ft-links').innerHTML=Object.entries(PROFILE.social).map(([,v])=>`<a href="${v.url}" target="_blank">${v.label}</a>`).join('');
+  document.getElementById('ft-copy').textContent=`© ${new Date().getFullYear()} ${nm}`;
 }
 
-function renderProjects(f) {
-  const list = f==='all' ? PROJECTS : PROJECTS.filter(p=>p.category===f);
-  document.getElementById('pg').innerHTML = list.map(p=>`
-    <a href="${p.link}" target="_blank" class="card">
-      <div class="card-top">
-        <span class="cat-badge ${p.category}">${p.category==='programming'?'Dev':'Design'}</span>
-        <span class="card-year">${p.year}</span>
+function renderProj(f){
+  const list=f==='all'?PROJECTS:PROJECTS.filter(p=>p.category===f);
+  document.getElementById('pg').innerHTML=list.map(p=>`
+    <a href="${p.link}" target="_blank" class="pc">
+      <div class="pc-head">
+        <span class="pc-badge ${p.category}">${p.category==='programming'?'Dev':'Design'}</span>
+        <span class="pc-year">${p.year}</span>
       </div>
-      <h3>${p.title}</h3>
-      <p>${p.desc}</p>
-      <div class="card-foot">
-        <div class="techs">${p.tech.map(t=>`<span class="tech">${t}</span>`).join('')}</div>
-        <span class="card-link">Lihat ↗</span>
+      <h3>${p.title}</h3><p>${p.desc}</p>
+      <div class="pc-foot">
+        <div class="tlist">${p.tech.map(t=>`<span class="tt">${t}</span>`).join('')}</div>
+        <span class="pc-link">Lihat ↗</span>
       </div>
     </a>`).join('');
 }
