@@ -236,23 +236,23 @@ let mx=0,my=0,cx=0,cy=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.cssText=`left:${mx}px;top:${my}px`});
 (function loop(){cx+=(mx-cx)*.14;cy+=(my-cy)*.14;c2.style.cssText=`left:${cx}px;top:${cy}px`;requestAnimationFrame(loop)})();
 
-// COUNTER
-function countUp(el,n,d=1000){
-  const step=d/n;let i=0;
-  const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},step);
-}
-
-// REVEAL
+function countUp(el,n,d=1000){const step=d/n;let i=0;const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},step);}
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-// RENDER
-function init(){
-  const nm=PROFILE.name, parts=nm.split(' ');
-  // Nav logo
-  document.getElementById('nl').innerHTML=`<i>${parts[0]}</i> <b>${parts.slice(1).join(' ')}<b style="font-style:normal;font-family:var(--ff);font-weight:900;font-size:11px;vertical-align:super;margin-left:4px;color:var(--a);letter-spacing:1px">DEV</b></b>`;
+// Load projects: localStorage dulu, fallback ke seed
+function getProjects(){
+  const raw=localStorage.getItem('af_projects');
+  if(raw) return JSON.parse(raw);
+  localStorage.setItem('af_projects',JSON.stringify(PROJECTS_SEED));
+  return PROJECTS_SEED;
+}
 
-  // Hero
+function init(){
+  const nm=PROFILE.name,parts=nm.split(' ');
+  const PROJECTS=getProjects();
+
+  document.getElementById('nl').innerHTML=`<i>${parts[0]}</i> <b>${parts.slice(1).join(' ')}<b style="font-style:normal;font-family:var(--ff);font-weight:900;font-size:11px;vertical-align:super;margin-left:4px;color:var(--a);letter-spacing:1px">DEV</b></b>`;
   document.getElementById('hn1').textContent=parts[0];
   document.getElementById('hn2').innerHTML=`${parts.slice(1).join(' ')} <em>.</em>`;
   document.getElementById('h-role').textContent=PROFILE.role+' — '+PROFILE.location;
@@ -261,7 +261,6 @@ function init(){
     countUp(document.getElementById('st2'),SKILLS.length);
   },800);
 
-  // About
   document.getElementById('a-quote').innerHTML=`"${PROFILE.about}"`;
   document.getElementById('a-desc').textContent=PROFILE.about;
   document.getElementById('a-contact').innerHTML=`
@@ -269,39 +268,37 @@ function init(){
     <div class="cl"><div class="cl-dot"></div><span>Lokasi</span>${PROFILE.location}</div>
     <div class="cl"><div class="cl-dot"></div><span>Status</span><span style="color:var(--a)">● Open to Work</span></div>`;
 
-  // Skills
   document.getElementById('sk-row').innerHTML=SKILLS.map(s=>`<div class="sk"><span>${s}</span></div>`).join('');
 
-  // Filter
   const filters=['all','programming','design'],labels={all:'Semua',programming:'Dev',design:'Design'};
   document.getElementById('fil').innerHTML=filters.map(f=>`<button class="fb${f==='all'?' on':''}" data-f="${f}">${labels[f]}</button>`).join('');
   document.getElementById('fil').addEventListener('click',e=>{
     if(!e.target.classList.contains('fb'))return;
     document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
     e.target.classList.add('on');
-    renderProj(e.target.dataset.f);
+    renderProj(e.target.dataset.f,PROJECTS);
   });
-  renderProj('all');
+  renderProj('all',PROJECTS);
 
-  // Footer
   document.getElementById('ft-nm').innerHTML=`${nm}<b>Junior Web Developer</b>`;
   document.getElementById('ft-ab').textContent=PROFILE.about;
   document.getElementById('ft-links').innerHTML=Object.entries(PROFILE.social).map(([,v])=>`<a href="${v.url}" target="_blank">${v.label}</a>`).join('');
   document.getElementById('ft-copy').textContent=`© ${new Date().getFullYear()} ${nm}`;
 }
 
-function renderProj(f){
+function renderProj(f,PROJECTS){
   const list=f==='all'?PROJECTS:PROJECTS.filter(p=>p.category===f);
   document.getElementById('pg').innerHTML=list.map(p=>`
-    <a href="${p.link}" target="_blank" class="pc">
+    <a href="project.html?id=${p.id}" class="pc">
       <div class="pc-head">
         <span class="pc-badge ${p.category}">${p.category==='programming'?'Dev':'Design'}</span>
         <span class="pc-year">${p.year}</span>
       </div>
+      ${p.images&&p.images[0]?`<div style="height:140px;border-radius:8px;overflow:hidden;margin-bottom:14px;background:var(--s2)"><img src="${p.images[0]}" style="width:100%;height:100%;object-fit:cover"/></div>`:''}
       <h3>${p.title}</h3><p>${p.desc}</p>
       <div class="pc-foot">
         <div class="tlist">${p.tech.map(t=>`<span class="tt">${t}</span>`).join('')}</div>
-        <span class="pc-link">Lihat ↗</span>
+        <span class="pc-link">Baca ↗</span>
       </div>
     </a>`).join('');
 }

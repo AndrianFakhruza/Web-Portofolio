@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin Panel — Andrian Fakhruza</title>
+<link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0d0d;--s1:#111;--s2:#181818;--s3:#222;--border:#2c2c2c;--text:#f0ede8;--sub:#777;--dim:#3a3a3a;--a:#e8ff6b;--a2:#6bffc8;--red:#ff5c5c;--ff:'Satoshi',sans-serif}
+body{font-family:var(--ff);background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
+a{color:inherit;text-decoration:none}
+input,textarea,select{font-family:var(--ff);font-size:14px;background:var(--s2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 14px;width:100%;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--a)}
+select option{background:var(--s2)}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub);margin-bottom:7px}
+.field{margin-bottom:18px}
+button{font-family:var(--ff);cursor:pointer;font-weight:700;font-size:13px;border:none;transition:all .2s}
+
+/* LAYOUT */
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+/* SIDEBAR */
+aside{background:var(--s1);border-right:1px solid var(--border);padding:0;display:flex;flex-direction:column}
+.sidebar-head{padding:24px 20px;border-bottom:1px solid var(--border)}
+.sidebar-head .logo{font-weight:900;font-size:15px;letter-spacing:-.3px;color:var(--text)}
+.sidebar-head .logo span{color:var(--a)}
+.sidebar-head p{font-size:11px;color:var(--sub);margin-top:4px}
+.sidebar-nav{padding:16px 12px;flex:1}
+.snav-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);padding:0 8px;margin-bottom:8px;margin-top:16px}
+.snav-label:first-child{margin-top:0}
+.snav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:8px;background:none;color:var(--sub);font-size:13px;font-weight:700;text-align:left;transition:all .15s;border:none}
+.snav-btn:hover{background:var(--s2);color:var(--text)}
+.snav-btn.active{background:rgba(232,255,107,.1);color:var(--a)}
+.snav-btn .ic{width:16px;text-align:center;font-size:14px}
+.sidebar-foot{padding:16px 20px;border-top:1px solid var(--border)}
+.sidebar-foot a{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--sub);transition:color .2s}
+.sidebar-foot a:hover{color:var(--a)}
+
+/* MAIN */
+main{overflow-y:auto;height:100vh}
+.topbar{position:sticky;top:0;background:rgba(13,13,13,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;z-index:50}
+.topbar-title{font-size:16px;font-weight:900;letter-spacing:-.3px}
+.content{padding:28px 32px}
+
+/* CARDS */
+.proj-list{display:flex;flex-direction:column;gap:10px}
+.prow{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--s1);border:1px solid var(--border);border-radius:12px;transition:border-color .2s}
+.prow:hover{border-color:var(--s3)}
+.prow-thumb{width:52px;height:36px;border-radius:6px;background:var(--s2);overflow:hidden;flex-shrink:0}
+.prow-thumb img{width:100%;height:100%;object-fit:cover}
+.prow-thumb.empty{display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--dim)}
+.prow-info{flex:1;min-width:0}
+.prow-title{font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow-meta{font-size:11px;color:var(--sub);margin-top:2px}
+.prow-actions{display:flex;gap:8px;flex-shrink:0}
+.btn-sm{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700}
+.btn-edit{background:var(--s2);color:var(--text);border:1px solid var(--border)}
+.btn-edit:hover{border-color:var(--a);color:var(--a)}
+.btn-del{background:rgba(255,92,92,.1);color:var(--red);border:1px solid rgba(255,92,92,.2)}
+.btn-del:hover{background:var(--red);color:#fff}
+.btn-view{background:rgba(107,255,200,.08);color:var(--a2);border:1px solid rgba(107,255,200,.15)}
+.btn-view:hover{background:var(--a2);color:#0d0d0d}
+.badge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:100px;margin-right:6px}
+.badge.programming{background:rgba(232,255,107,.12);color:var(--a)}
+.badge.design{background:rgba(107,255,200,.12);color:var(--a2)}
+
+/* EDITOR PANEL */
+#editor-panel{display:none}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.editor-grid.full{grid-template-columns:1fr}
+.panel-section{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.panel-section h3{font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+
+/* RICH EDITOR TOOLBAR */
+.toolbar{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:var(--s2);border-radius:8px 8px 0 0;border:1px solid var(--border);border-bottom:none}
+.tb{padding:5px 10px;border-radius:5px;background:none;color:var(--sub);font-size:12px;font-weight:700;border:1px solid transparent;transition:all .15s}
+.tb:hover{background:var(--s3);color:var(--text);border-color:var(--border)}
+.tb.active{background:var(--a);color:#0d0d0d;border-color:var(--a)}
+.editor-area{min-height:280px;border:1px solid var(--border);border-radius:0 0 8px 8px;padding:16px;outline:none;line-height:1.8;font-size:15px;background:var(--s2);color:var(--text)}
+.editor-area:focus{border-color:rgba(232,255,107,.4)}
+.editor-area h2{font-size:22px;font-weight:700;margin-bottom:10px;margin-top:16px}
+.editor-area h3{font-size:13px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--a);margin-bottom:6px;margin-top:14px}
+.editor-area ul,.editor-area ol{padding-left:20px;margin-bottom:10px}
+.editor-area li{margin-bottom:3px}
+.editor-area p{margin-bottom:8px}
+.editor-area blockquote{border-left:2px solid var(--a);padding:.6em 1em;background:var(--s1);border-radius:0 6px 6px 0;font-style:italic;color:var(--sub);margin:12px 0}
+.editor-area code{background:var(--bg);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:13px;color:var(--a2);font-family:monospace}
+
+/* IMAGE UPLOAD */
+.upload-zone{border:2px dashed var(--border);border-radius:10px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--a);background:rgba(232,255,107,.04)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-zone p{font-size:13px;color:var(--sub)}
+.upload-zone span{display:block;font-size:22px;margin-bottom:8px}
+.img-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px}
+.img-prev{position:relative;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:var(--s2)}
+.img-prev img{width:100%;height:100%;object-fit:cover}
+.img-prev .rm{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.7);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s}
+.img-prev:hover .rm{opacity:1}
+.img-prev .cover-tag{position:absolute;bottom:4px;left:4px;background:var(--a);color:#0d0d0d;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;letter-spacing:.5px}
+
+/* BUTTONS */
+.btn-save{padding:12px 28px;background:var(--a);color:#0d0d0d;border-radius:100px;font-size:14px;font-weight:900;transition:all .2s}
+.btn-save:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,255,107,.2)}
+.btn-cancel{padding:12px 24px;background:transparent;color:var(--sub);border:1px solid var(--border);border-radius:100px;font-size:14px;transition:all .2s}
+.btn-cancel:hover{color:var(--text);border-color:var(--text)}
+.btn-new{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--a);color:#0d0d0d;border-radius:100px;font-size:13px;font-weight:900;transition:all .2s}
+.btn-new:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,255,107,.2)}
+
+/* TOAST */
+#toast{position:fixed;bottom:32px;right:32px;background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:14px 20px;font-size:13px;font-weight:700;transform:translateY(20px);opacity:0;transition:all .3s;z-index:9999;display:flex;align-items:center;gap:10px}
+#toast.show{transform:none;opacity:1}
+#toast.ok{border-color:var(--a2);color:var(--a2)}
+#toast.err{border-color:var(--red);color:var(--red)}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.stat-card .n{font-size:28px;font-weight:900;line-height:1;color:var(--a)}
+.stat-card .l{font-size:11px;color:var(--sub);margin-top:5px;text-transform:uppercase;letter-spacing:.8px}
+
+/* DRAG REORDER */
+.prow.dragging{opacity:.4}
+.prow.drag-over{border-color:var(--a);background:rgba(232,255,107,.04)}
+
+@media(max-width:900px){.shell{grid-template-columns:1fr}.aside{display:none}.editor-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+
+<div class="shell">
+<aside>
+  <div class="sidebar-head">
+    <div class="logo"><span>AF</span>.dev</div>
+    <p>Admin Panel</p>
+  </div>
+  <div class="sidebar-nav">
+    <div class="snav-label">Menu</div>
+    <button class="snav-btn active" onclick="showPage('list')" id="nav-list">
+      <span class="ic">◈</span> Semua Proyek
+    </button>
+    <button class="snav-btn" onclick="showPage('new')" id="nav-new">
+      <span class="ic">+</span> Tambah Proyek
+    </button>
+    <div class="snav-label">Lainnya</div>
+    <button class="snav-btn" onclick="exportData()">
+      <span class="ic">↓</span> Export Data
+    </button>
+    <button class="snav-btn" onclick="if(confirm('Reset semua proyek ke data awal?'))resetData()">
+      <span class="ic">↺</span> Reset Data
+    </button>
+  </div>
+  <div class="sidebar-foot">
+    <a href="index.html" target="_blank">↗ Lihat Portfolio</a>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Semua Proyek</div>
+    <button class="btn-new" onclick="showPage('new')">+ Tambah Proyek</button>
+  </div>
+  <div class="content">
+
+    <!-- LIST PAGE -->
+    <div id="list-page">
+      <div class="stats-row" id="stats-row"></div>
+      <div class="proj-list" id="proj-list"></div>
+    </div>
+
+    <!-- EDITOR PAGE -->
+    <div id="editor-panel">
+      <div class="panel-section">
+        <h3>Info Dasar</h3>
+        <div class="editor-grid">
+          <div class="field"><label>Judul Proyek</label><input id="e-title" placeholder="Nama proyek kamu"/></div>
+          <div class="field"><label>Tahun</label><input id="e-year" placeholder="2024"/></div>
+          <div class="field"><label>Kategori</label>
+            <select id="e-cat">
+              <option value="programming">Programming / Dev</option>
+              <option value="design">Design</option>
+            </select>
+          </div>
+          <div class="field"><label>Link Proyek (opsional)</label><input id="e-link" placeholder="https://..."/></div>
+          <div class="field editor-grid full"><label>Deskripsi Singkat</label><textarea id="e-desc" rows="3" placeholder="Penjelasan singkat yang tampil di card portfolio..."></textarea></div>
+          <div class="field editor-grid full"><label>Tech Stack (pisah dengan koma)</label><input id="e-tech" placeholder="React, Node.js, MySQL"/></div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3>Konten Blog</h3>
+        <div class="toolbar" id="toolbar">
+          <button class="tb" onclick="fmt('bold')" title="Bold"><b>B</b></button>
+          <button class="tb" onclick="fmt('italic')" title="Italic"><i>I</i></button>
+          <button class="tb" onclick="fmt('underline')" title="Underline"><u>U</u></button>
+          <button class="tb" onclick="fmtBlock('h2')" title="Heading">H2</button>
+          <button class="tb" onclick="fmtBlock('h3')" title="Subheading">H3</button>
+          <button class="tb" onclick="fmtBlock('p')" title="Paragraph">¶</button>
+          <button class="tb" onclick="fmt('insertUnorderedList')" title="Bullet list">• List</button>
+          <button class="tb" onclick="fmt('insertOrderedList')" title="Numbered list">1. List</button>
+          <button class="tb" onclick="fmtBlock('blockquote')" title="Quote">❝</button>
+          <button class="tb" onclick="insertCode()" title="Inline code">&lt;/&gt;</button>
+          <button class="tb" onclick="fmt('removeFormat')" title="Clear format">✕ Format</button>
+        </div>
+        <div class="editor-area" id="e-content" contenteditable="true" spellcheck="false"
+          data-placeholder="Tulis konten blog proyek kamu di sini..."></div>
+      </div>
+
+      <div class="panel-section">
+        <h3>Gambar</h3>
+        <p style="font-size:12px;color:var(--sub);margin-bottom:14px">Gambar pertama akan jadi cover. Klik × untuk hapus. Drag untuk urutkan.</p>
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="img-input" accept="image/*" multiple onchange="handleImgs(this.files)"/>
+          <span>🖼</span>
+          <p>Klik atau drag gambar ke sini</p>
+          <p style="font-size:11px;margin-top:4px">JPG, PNG, WEBP — maks 5MB per file</p>
+        </div>
+        <div class="img-previews" id="img-previews"></div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button class="btn-save" onclick="saveProject()">Simpan Proyek</button>
+        <button class="btn-cancel" onclick="showPage('list')">Batal</button>
+        <span id="edit-id" style="display:none"></span>
+      </div>
+    </div>
+
+  </div>
+</main>
+</div>
+
+<script src="data.js"></script>
+<script>
+let imgs=[]; // array base64 gambar saat ini di editor
+
+function getProjects(){
+  const raw=localStorage.getItem('af_projects');
+  if(raw)return JSON.parse(raw);
+  localStorage.setItem('af_projects',JSON.stringify(PROJECTS_SEED));
+  return PROJECTS_SEED;
+}
+function saveProjects(p){localStorage.setItem('af_projects',JSON.stringify(p));}
+
+// ── NAVIGATION ──────────────────────────────────────────────
+function showPage(page){
+  document.getElementById('list-page').style.display=page==='list'?'block':'none';
+  document.getElementById('editor-panel').style.display=page!=='list'?'block':'none';
+  document.querySelectorAll('.snav-btn').forEach(b=>b.classList.remove('active'));
+  if(page==='list'){
+    document.getElementById('nav-list').classList.add('active');
+    document.getElementById('topbar-title').textContent='Semua Proyek';
+    renderList();
+  } else if(page==='new'){
+    document.getElementById('nav-new').classList.add('active');
+    document.getElementById('topbar-title').textContent='Tambah Proyek Baru';
+    resetEditor();
+  }
+}
+
+// ── LIST ─────────────────────────────────────────────────────
+function renderList(){
+  const projects=getProjects();
+  const stats=document.getElementById('stats-row');
+  const prog=projects.filter(p=>p.category==='programming').length;
+  const des=projects.filter(p=>p.category==='design').length;
+  stats.innerHTML=`
+    <div class="stat-card"><div class="n">${projects.length}</div><div class="l">Total Proyek</div></div>
+    <div class="stat-card"><div class="n">${prog}</div><div class="l">Programming</div></div>
+    <div class="stat-card"><div class="n">${des}</div><div class="l">Design</div></div>
+    <div class="stat-card"><div class="n">${projects.filter(p=>p.images&&p.images.length).length}</div><div class="l">Punya Gambar</div></div>`;
+
+  document.getElementById('proj-list').innerHTML=projects.map((p,i)=>`
+    <div class="prow" draggable="true" data-idx="${i}">
+      <div class="prow-thumb ${p.images&&p.images[0]?'':'empty'}">
+        ${p.images&&p.images[0]?`<img src="${p.images[0]}" alt=""/>`:'📁'}
+      </div>
+      <div class="prow-info">
+        <div class="prow-title">${p.title}</div>
+        <div class="prow-meta"><span class="badge ${p.category}">${p.category}</span>${p.year} · ${p.tech.slice(0,3).join(', ')}</div>
+      </div>
+      <div class="prow-actions">
+        <button class="btn-sm btn-view" onclick="window.open('project.html?id=${p.id}','_blank')">Lihat</button>
+        <button class="btn-sm btn-edit" onclick="editProject('${p.id}')">Edit</button>
+        <button class="btn-sm btn-del" onclick="deleteProject('${p.id}')">Hapus</button>
+      </div>
+    </div>`).join('');
+
+  // Drag to reorder
+  document.querySelectorAll('.prow').forEach(row=>{
+    row.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',row.dataset.idx);row.classList.add('dragging')});
+    row.addEventListener('dragend',()=>row.classList.remove('dragging'));
+    row.addEventListener('dragover',e=>{e.preventDefault();row.classList.add('drag-over')});
+    row.addEventListener('dragleave',()=>row.classList.remove('drag-over'));
+    row.addEventListener('drop',e=>{
+      e.preventDefault();row.classList.remove('drag-over');
+      const from=parseInt(e.dataTransfer.getData('text/plain'));
+      const to=parseInt(row.dataset.idx);
+      if(from===to)return;
+      const p=getProjects();
+      const [moved]=p.splice(from,1);p.splice(to,0,moved);
+      saveProjects(p);renderList();
+    });
+  });
+}
+
+// ── EDITOR ───────────────────────────────────────────────────
+function resetEditor(){
+  document.getElementById('e-title').value='';
+  document.getElementById('e-year').value=new Date().getFullYear();
+  document.getElementById('e-cat').value='programming';
+  document.getElementById('e-link').value='';
+  document.getElementById('e-desc').value='';
+  document.getElementById('e-tech').value='';
+  document.getElementById('e-content').innerHTML='';
+  document.getElementById('edit-id').textContent='';
+  imgs=[];
+  renderImgPreviews();
+}
+
+function editProject(id){
+  const p=getProjects().find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('topbar-title').textContent='Edit Proyek';
+  showPage('editor');
+  document.getElementById('nav-new').classList.remove('active');
+  setTimeout(()=>{
+    document.getElementById('e-title').value=p.title;
+    document.getElementById('e-year').value=p.year;
+    document.getElementById('e-cat').value=p.category;
+    document.getElementById('e-link').value=p.link||'';
+    document.getElementById('e-desc').value=p.desc;
+    document.getElementById('e-tech').value=p.tech.join(', ');
+    document.getElementById('e-content').innerHTML=p.content||'';
+    document.getElementById('edit-id').textContent=id;
+    imgs=p.images?[...p.images]:[];
+    renderImgPreviews();
+  },10);
+}
+
+function saveProject(){
+  const title=document.getElementById('e-title').value.trim();
+  if(!title){toast('Judul proyek wajib diisi!','err');return;}
+  const editId=document.getElementById('edit-id').textContent;
+  const id=editId||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const p={
+    id,
+    title,
+    year:document.getElementById('e-year').value||String(new Date().getFullYear()),
+    category:document.getElementById('e-cat').value,
+    link:document.getElementById('e-link').value||'#',
+    desc:document.getElementById('e-desc').value,
+    tech:document.getElementById('e-tech').value.split(',').map(t=>t.trim()).filter(Boolean),
+    content:document.getElementById('e-content').innerHTML,
+    images:[...imgs],
+  };
+  const projects=getProjects();
+  const idx=projects.findIndex(x=>x.id===id);
+  if(idx>=0)projects[idx]=p; else projects.unshift(p);
+  saveProjects(projects);
+  toast(editId?'Proyek berhasil diperbarui!':'Proyek baru berhasil ditambahkan!','ok');
+  setTimeout(()=>showPage('list'),800);
+}
+
+function deleteProject(id){
+  if(!confirm('Hapus proyek ini?'))return;
+  const projects=getProjects().filter(p=>p.id!==id);
+  saveProjects(projects);
+  toast('Proyek dihapus.','ok');
+  renderList();
+}
+
+// ── IMAGES ───────────────────────────────────────────────────
+function handleImgs(files){
+  [...files].forEach(file=>{
+    if(file.size>5*1024*1024){toast('File terlalu besar (maks 5MB)','err');return;}
+    const reader=new FileReader();
+    reader.onload=e=>{imgs.push(e.target.result);renderImgPreviews()};
+    reader.readAsDataURL(file);
+  });
+}
+function removeImg(i){imgs.splice(i,1);renderImgPreviews();}
+function renderImgPreviews(){
+  document.getElementById('img-previews').innerHTML=imgs.map((src,i)=>`
+    <div class="img-prev">
+      <img src="${src}" alt=""/>
+      ${i===0?'<div class="cover-tag">Cover</div>':''}
+      <button class="rm" onclick="removeImg(${i})">×</button>
+    </div>`).join('');
+}
+
+// Upload zone drag
+const uz=document.getElementById('upload-zone');
+uz.addEventListener('dragover',e=>{e.preventDefault();uz.classList.add('drag')});
+uz.addEventListener('dragleave',()=>uz.classList.remove('drag'));
+uz.addEventListener('drop',e=>{e.preventDefault();uz.classList.remove('drag');handleImgs(e.dataTransfer.files)});
+
+// ── RICH TEXT ─────────────────────────────────────────────────
+function fmt(cmd){document.getElementById('e-content').focus();document.execCommand(cmd,false,null);}
+function fmtBlock(tag){document.getElementById('e-content').focus();document.execCommand('formatBlock',false,tag);}
+function insertCode(){
+  const sel=window.getSelection();
+  if(sel&&sel.toString()){
+    document.execCommand('insertHTML',false,`<code>${sel.toString()}</code>`);
+  }else{
+    document.execCommand('insertHTML',false,'<code>kode</code>');
+  }
+}
+// Placeholder
+const ea=document.getElementById('e-content');
+ea.addEventListener('focus',()=>ea.classList.remove('empty'));
+ea.addEventListener('blur',()=>{if(!ea.innerHTML.trim())ea.classList.add('empty')});
+
+// ── EXPORT / RESET ────────────────────────────────────────────
+function exportData(){
+  const data='const PROJECTS_SEED='+JSON.stringify(getProjects(),null,2)+';';
+  const blob=new Blob([data],{type:'application/javascript'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='projects_export.js';a.click();
+  toast('Data berhasil diekspor!','ok');
+}
+function resetData(){
+  localStorage.setItem('af_projects',JSON.stringify(PROJECTS_SEED));
+  toast('Data direset ke awal.','ok');
+  renderList();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function toast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=type==='ok'?'✓ '+msg:'✕ '+msg;
+  t.className='show '+type;
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.className='',2800);
+}
+
+// INIT
+showPage('list');
+</script>
+</body>
+</html>
